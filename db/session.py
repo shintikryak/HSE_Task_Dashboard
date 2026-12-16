@@ -1,0 +1,13 @@
+"""Асинхронное подключение и одна сессия на запрос."""
+
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+from core.config import DATABASE_URL
+
+engine = create_async_engine(DATABASE_URL, pool_pre_ping=True)
+Session = async_sessionmaker(engine, expire_on_commit=False)
+
+
+async def get_db():
+    async with Session() as session:
+        yield session
