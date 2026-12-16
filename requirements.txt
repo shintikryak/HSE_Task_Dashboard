@@ -1,0 +1,9 @@
+fastapi==0.116.1
+uvicorn==0.35.0
+pydantic==2.11.7
+SQLAlchemy[asyncio]==2.0.43
+asyncpg==0.30.0
+alembic==1.16.5
+redis==6.4.0
+PyJWT==2.12.1
+argon2-cffi==25.1.0
